@@ -85,9 +85,6 @@ const OrderSummary = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      console.error("Place order error:", error);
-      console.error("API response:", error.response?.data);
-
       const message =
         error.response?.data?.message ||
         error.response?.data?.error ||
@@ -179,14 +176,13 @@ const OrderSummary = () => {
               placeholder="Enter promo code"
               className="flex-grow w-full outline-none p-2.5 text-[#E6E9F2] border"
             />
-            <button className="bg-orange-600 text-white px-9 py-2 hover:bg-orange-700">
+            <button className="bg-orange-600 text-white cursor-pointer px-9 py-2 hover:bg-orange-700">
               Apply
             </button>
           </div>
         </div>
 
         <hr className="border-gray-500/30 my-5" />
-
         <div className="space-y-4">
           <div className="flex justify-between text-base font-medium">
             <p className="uppercase text-[#E6E9F2]">Items {getCartCount()}</p>
@@ -218,7 +214,7 @@ const OrderSummary = () => {
 
       <button
         onClick={createOrder}
-        className="w-full bg-orange-600 text-white py-3 mt-5 hover:bg-orange-700"
+        className="w-full bg-orange-600 text-white py-3 cursor-pointer mt-5 hover:bg-orange-700"
       >
         Place Order
       </button>

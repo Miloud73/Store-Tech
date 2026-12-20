@@ -26,7 +26,7 @@ const Cart = () => {
               Your <span className="font-medium text-orange-600">Cart</span>
             </p>
             <p className="text-lg md:text-xl text-[#E6E9F2]/80">
-              <span className="text-orange-600">{getCartCount()}</span> Items
+              <span className="text-orange-600">{getCartCount()} {getCartCount() === 1 ? "Item" : "Items"}</span>
             </p>
           </div>
           <div className="overflow-x-auto text-[#E6E9F2]">
@@ -59,7 +59,7 @@ const Cart = () => {
                         <div>
                           <div className="rounded-lg z-10 text-[#E6E9F2]/80 overflow-hidden bg-[#E6E9F2] p-2">
                             <Image
-                              src={product.image[0]}
+                              src={product.images?.[0] || assets.placeholder_image}
                               alt={product.name}
                               className="w-16 h-auto  object-cover mix-blend-multiply"
                               width={1280}

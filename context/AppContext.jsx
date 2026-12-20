@@ -1,5 +1,4 @@
 "use client";
-import { productsDummyData } from "@/assets/assets";
 import { useAuth, useUser } from "@clerk/nextjs";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -25,7 +24,7 @@ export const AppContextProvider = (props) => {
 
   const { getToken } = useAuth();
 
-  const [products, setProducts] = useState(() => productsDummyData);
+  const [products, setProducts] = useState([]);
   const [userData, setUserData] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
   const [cartItems, setCartItems] = useState({});
@@ -42,6 +41,9 @@ export const AppContextProvider = (props) => {
       toast.error(error.message);
     }
   };
+  useEffect(() => {
+    fetchProductData();
+  }, []);
 
   const fetchUserData = useCallback(async () => {
     try {
@@ -93,7 +95,7 @@ export const AppContextProvider = (props) => {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!data.success) {
@@ -109,7 +111,7 @@ export const AppContextProvider = (props) => {
       toast.error(
         error.response?.data?.message ||
           error.message ||
-          "Failed to add item to cart"
+          "Failed to add item to cart",
       );
     }
   };
@@ -133,7 +135,7 @@ export const AppContextProvider = (props) => {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
         toast.success("Cart updated successfully");
       } catch (error) {
@@ -145,18 +147,23 @@ export const AppContextProvider = (props) => {
   const getCartCount = () => {
     let totalCount = 0;
     for (const items in cartItems) {
-      if (cartItems[items] > 0) {
+      if (cartItems[items] >= 0) {
         totalCount += cartItems[items];
       }
     }
+    console.log("Cart items:", cartItems);
+    console.log("Cart count:", totalCount);
     return totalCount;
   };
 
   const getCartAmount = () => {
     let totalAmount = 0;
     for (const items in cartItems) {
-      let itemInfo = products.find((product) => product._id === items);
-      if (cartItems[items] > 0) {
+      const itemInfo = products.find(
+        (product) => String(product._id) === String(items),
+      );
+
+      if (cartItems[items] > 0 && itemInfo) {
         totalAmount += itemInfo.offerPrice * cartItems[items];
       }
     }
