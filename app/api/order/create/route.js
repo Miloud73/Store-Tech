@@ -4,6 +4,7 @@ import connectDB from "@/config/db";
 import Product from "@/models/Product";
 import User from "@/models/User";
 import { inngest } from "@/config/inngest";
+import Order from "@/models/Order";
 
 export async function POST(request) {
   try {
@@ -12,7 +13,7 @@ export async function POST(request) {
     if (!userId) {
       return NextResponse.json(
         { success: false, message: "Unauthorized" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -21,7 +22,7 @@ export async function POST(request) {
     if (!address || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json(
         { success: false, message: "Invalid order data" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -34,16 +35,21 @@ export async function POST(request) {
       return NextResponse.json(
         {
           success: false,
-          message: "User not found in database. Please sign out and sign in again.",
+          message:
+            "User not found in database. Please sign out and sign in again.",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
     // Validate products and calculate the total.
     const orderItems = await Promise.all(
       items.map(async (item) => {
-        if (!item.product || !Number.isInteger(item.quantity) || item.quantity < 1) {
+        if (
+          !item.product ||
+          !Number.isInteger(item.quantity) ||
+          item.quantity < 1
+        ) {
           throw new Error("Invalid product or quantity");
         }
 
@@ -58,20 +64,32 @@ export async function POST(request) {
           quantity: item.quantity,
           price: product.offerPrice,
         };
-      })
+      }),
     );
 
     const subtotal = orderItems.reduce(
       (total, item) => total + item.price * item.quantity,
-      0
+      0,
     );
 
-    const amount = subtotal + Math.floor(subtotal * 0.02);
+    const tax = Math.floor(subtotal * 0.02);
+    const amount = subtotal + tax;
+    const order = await Order.create({
+      userId,
+      items: orderItems.map((item) => ({
+        productId: item.productId.toString(),
+        quantity: item.quantity,
+      })),
+      amount,
+      address,
+      date: Date.now(),
+    });
 
     // Send the order to Inngest.
     await inngest.send({
       name: "order/created",
       data: {
+        orderId: order._id.toString(),
         userId,
         items: orderItems.map(({ productId, quantity }) => ({
           productId,
@@ -99,7 +117,7 @@ export async function POST(request) {
         success: false,
         message: error.message || "Failed to create order",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
