@@ -49,9 +49,7 @@ export const AppContextProvider = (props) => {
     try {
       const token = await getToken();
 
-      if (user?.publicMetadata?.role == "seller") {
-        setIsSeller(true);
-      }
+      setIsSeller(user?.publicMetadata?.role === "seller");
       // console.log("Clerk token:", token);
 
       const { data } = await axios.get("/api/user/data", {
@@ -171,29 +169,21 @@ export const AppContextProvider = (props) => {
   };
 
   useEffect(() => {
-    if (!isLoaded || !user) return;
+  if (!isLoaded) return;
 
-    let isActive = true;
+  if (!user) {
+    setIsSeller(false);
+    setUserData(false);
+    setCartItems({});
+    return;
+  }
 
-    const loadUserData = async () => {
-      try {
-        await fetchUserData();
-      } finally {
-        if (isActive) {
-          isActive = false;
-        }
-      }
-    };
-
-    void loadUserData();
-
-    return () => {
-      isActive = false;
-    };
-  }, [isLoaded, user, fetchUserData]);
+  fetchUserData();
+}, [isLoaded, user, fetchUserData]);
 
   const value = {
     user,
+    setUserData,
     getToken,
     currency,
     router,

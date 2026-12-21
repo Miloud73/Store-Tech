@@ -7,9 +7,13 @@ import Footer from "@/components/seller/Footer";
 import Loading from "@/components/Loading";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useAuth } from "@clerk/nextjs";
+import { useRouter } from "next/navigation";
 
 const ProductList = () => {
-  const { router, getToken, user } = useAppContext();
+  const { getToken } = useAppContext();
+const router = useRouter();
+const { isLoaded, isSignedIn } = useAuth();
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,15 +40,18 @@ const ProductList = () => {
   }, [getToken]);
 
   useEffect(() => {
-    if (!user) return;
+  if (!isLoaded) return;
 
-    const timeoutId = setTimeout(() => {
-      fetchSellerProduct();
-    }, 0);
+  if (!isSignedIn) {
+    router.replace("/");
+    return;
+  }
 
-    return () => clearTimeout(timeoutId);
-  }, [user, fetchSellerProduct]);
-
+  fetchSellerProduct();
+}, [isLoaded, isSignedIn, router, fetchSellerProduct]);
+if (!isLoaded || !isSignedIn) {
+  return <Loading />;
+}
   return (
     <div className="flex-1 min-h-screen flex flex-col justify-between">
       {loading ? (
