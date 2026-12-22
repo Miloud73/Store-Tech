@@ -120,4 +120,4 @@ For deployment documentation, visit the [Next.js Deployment Guide](https://nextj
 
 - GitHub: [@Miloud73](https://github.com/Miloud73)
 - LinkedIn: [Miloud Bendjedda](https://linkedin.com/in/miloud-bendjedda73)
-- Portfolio: [miloud-bendjedda.me](https://miloud-bendjedda.me)
+- Portfolio: [miloud-bendjedda.me](https://miloud.online)
