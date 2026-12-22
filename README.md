@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Store-Tech 🛒
+
+A modern e-commerce web application built with **Next.js and React**, allowing customers to browse products, manage their shopping carts, and place orders. It also provides a seller dashboard for managing products and tracking customer orders.
+
+🔗 **Live Demo:** [Store-Tech](https://store-tech-gray.vercel.app/)
+
+## Features
+
+### Customer
+- Browse and explore available products.
+- View product details.
+- Add products to the shopping cart.
+- Update product quantities and manage the cart.
+- Place orders with delivery information.
+- View order history.
+
+### Seller Dashboard
+- Add and manage products.
+- Upload product images.
+- View available products.
+- View and manage customer orders.
+
+### Authentication
+- Secure user authentication with Clerk.
+- Seller access control and protected routes.
+
+## Tech Stack
+
+- **Frontend:** Next.js, React.js, Tailwind CSS
+- **Backend:** Next.js API Routes
+- **Database:** MongoDB, Mongoose
+- **Authentication:** Clerk
+- **Background Jobs:** Inngest
+- **HTTP Requests:** Axios
+- **Notifications:** React Hot Toast
+- **Deployment:** Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Make sure you have installed:
+- Node.js
+- npm
+- MongoDB database
+- Clerk account
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Miloud73/Store-Tech.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd Store-Tech
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a `.env.local` file in the root directory and configure your environment variables:
+
+```env
+MONGODB_URI=
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+
+INNGEST_EVENT_KEY=
+INNGEST_SIGNING_KEY=
+```
+
+Add any other environment variables required by your application, such as image-storage credentials.
+
+5. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+Store-Tech/
+├── app/
+│   ├── api/              # Backend API routes
+│   ├── seller/           # Seller dashboard
+│   ├── product/          # Product pages
+│   ├── cart/             # Shopping cart
+│   └── my-orders/        # Customer order history
+├── components/           # Reusable UI components
+├── config/               # Database configuration
+├── context/              # React context and global state
+├── lib/                  # Helper functions
+├── models/               # Mongoose database models
+├── public/               # Static assets
+└── package.json
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The application is deployed on **Vercel**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Live application: https://store-tech-gray.vercel.app/
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For deployment documentation, visit the [Next.js Deployment Guide](https://nextjs.org/docs/app/building-your-application/deploying).
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Miloud Bendjedda**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [@Miloud73](https://github.com/Miloud73)
+- LinkedIn: [Miloud Bendjedda](https://linkedin.com/in/miloud-bendjedda73)
+- Portfolio: [miloud-bendjedda.me](https://miloud-bendjedda.me)
