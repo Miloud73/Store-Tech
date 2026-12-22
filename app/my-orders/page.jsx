@@ -13,6 +13,7 @@ const MyOrders = () => {
   const { currency, getToken, user } = useAppContext();
 
   const [orders, setOrders] = useState([]);
+  const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const fetchOrders = async () => {
@@ -27,6 +28,7 @@ const MyOrders = () => {
 
       if (data.success) {
         setOrders(data.orders.reverse());
+        setAddresses(data.addresses.reverse());
         setLoading(false);
       } else {
         toast.error(data.message || "Failed to fetch orders");
@@ -80,17 +82,17 @@ const MyOrders = () => {
                     </p>
                   </div>
                   <div>
-                    <p>
-                      <span className="font-medium">
-                        {order.address.fullName}
-                      </span>
-                      <br />
-                      <span>{order.address.area}</span>
-                      <br />
-                      <span>{`${order.address.city}, ${order.address.state}`}</span>
-                      <br />
-                      <span>{order.address.phoneNumber}</span>
-                    </p>
+                    {addresses.map((address, idx) => (
+                      <p key={idx}>
+                        <span className="font-medium">{address.fullName}</span>
+                        <br />
+                        <span>{address.area}</span>
+                        <br />
+                        <span>{`${address.city}, ${address.state}`}</span>
+                        <br />
+                        <span>{address.phoneNumber}</span>
+                      </p>
+                    ))}
                   </div>
                   <p className="font-medium my-auto">
                     {currency}

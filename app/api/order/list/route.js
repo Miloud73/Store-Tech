@@ -1,7 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
-import Address from "@/models/Address";
-import Product from "@/models/Product";
 import Order from "@/models/Order";
+import Address from "@/models/Address";
 import { NextResponse } from "next/server";
 import connectDB from "@/config/db";
 
@@ -16,7 +15,10 @@ export async function GET(request) {
       .populate("items.productId")
       .sort({ date: -1 });
 
-    return NextResponse.json({ success: true, orders });
+    const addresses = await Address.find({ userId })
+      .populate("fullName").populate("phoneNumber").populate("area").populate("city");
+
+    return NextResponse.json({ success: true, orders, addresses });
   } catch (error) {
     return NextResponse.json(
       { success: false, message: error.message },
