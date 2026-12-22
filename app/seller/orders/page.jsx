@@ -20,7 +20,6 @@ const Orders = () => {
   const router = useRouter();
   const { isLoaded, isSignedIn } = useAuth();
 
-
   const fetchSellerOrders = async () => {
     try {
       const token = await getToken();
@@ -45,20 +44,20 @@ const Orders = () => {
     }
   };
 
-useEffect(() => {
-  if (!isLoaded) return;
+  useEffect(() => {
+    if (!isLoaded) return;
 
-  if (!isSignedIn) {
-    router.replace("/");
-    return;
+    if (!isSignedIn) {
+      router.replace("/");
+      return;
+    }
+
+    fetchSellerOrders();
+  }, [isLoaded, isSignedIn]);
+
+  if (!isLoaded || !isSignedIn) {
+    return <Loading />;
   }
-
-  fetchSellerOrders();
-}, [isLoaded, isSignedIn]);
-
-if (!isLoaded || !isSignedIn) {
-  return <Loading />;
-}
   return (
     <div className="flex-1 h-screen overflow-scroll flex flex-col justify-between text-sm">
       {loading ? (
@@ -92,17 +91,17 @@ if (!isLoaded || !isSignedIn) {
                   </p>
                 </div>
                 <div>
-                   {addresses.map((address, idx) => (
-                      <p key={idx}>
-                        <span className="font-medium">{address.fullName}</span>
-                        <br />
-                        <span>{address.area}</span>
-                        <br />
-                        <span>{`${address.city}, ${address.state}`}</span>
-                        <br />
-                        <span>{address.phoneNumber}</span>
-                      </p>
-                    ))}
+                  {addresses.map((address, idx) => (
+                    <p key={idx}>
+                      <span className="font-medium">{address.fullName}</span>
+                      <br />
+                      <span>{address.area}</span>
+                      <br />
+                      <span>{`${address.city}, ${address.state}`}</span>
+                      <br />
+                      <span>{address.phoneNumber}</span>
+                    </p>
+                  ))}
                 </div>
                 <p className="font-medium my-auto">
                   {currency}
